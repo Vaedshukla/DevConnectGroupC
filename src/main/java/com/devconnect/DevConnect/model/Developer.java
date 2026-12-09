@@ -145,10 +145,13 @@ public class Developer {
         return skills;
     }
 
-    // Is this method safe?
     public void setSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
+        }
+        this.skills.clear();
+        if (skills != null) {
+            this.skills.addAll(skills);
         }
     }
 
@@ -156,13 +159,16 @@ public class Developer {
         if (skills == null) {
             skills = new ArrayList<>();
         }
-        this.skills.add(skill);
+        if (skill != null) {
+            this.skills.add(skill);
+        }
     }
 
     public void addSkills(List<Skill> skills) {
-        if (skills == null) {
-            this.skills = skills;
-        } else {
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
+        }
+        if (skills != null) {
             this.skills.addAll(skills);
         }
     }

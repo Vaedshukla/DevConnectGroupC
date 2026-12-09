@@ -1,0 +1,318 @@
+{
+  "info": {
+    "_postman_id": "devconnect-group-c-lab01",
+    "name": "DevConnect Lab 01 - Group C",
+    "description": "Postman collection for verifying Developer and Project modules (CRUD, PUT, PATCH, skill search, projects by developer, conflict and 404 cases).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "developerId",
+      "value": "1"
+    },
+    {
+      "key": "memberDeveloperId",
+      "value": "2"
+    },
+    {
+      "key": "projectId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health & Status",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/health"
+          }
+        },
+        {
+          "name": "Service Status",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/status"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer (Owner)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Mehta\",\n  \"email\": \"aarav.mehta@example.com\",\n  \"phoneNumber\": \"+91-9876543210\",\n  \"bio\": \"Backend developer building Spring Boot microservices\",\n  \"city\": \"Bengaluru\",\n  \"yearsOfExperience\": 2.5,\n  \"githubUrl\": \"https://github.com/aaravmehta\",\n  \"linkedInUrl\": \"https://linkedin.com/in/aaravmehta\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Create Developer (Member)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Diya Nair\",\n  \"email\": \"diya.nair@example.com\",\n  \"phoneNumber\": \"+91-9876543211\",\n  \"bio\": \"Full-stack engineer focused on APIs and React\",\n  \"city\": \"Hyderabad\",\n  \"yearsOfExperience\": 3.0,\n  \"githubUrl\": \"https://github.com/diyanair\",\n  \"linkedInUrl\": \"https://linkedin.com/in/diyanair\",\n  \"skills\": [\"Java\", \"React\", \"Docker\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Create Duplicate Developer (Expect 409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Duplicate User\",\n  \"email\": \"aarav.mehta@example.com\",\n  \"phoneNumber\": \"+91-9999999999\",\n  \"bio\": \"Should fail with 409 Conflict\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "List All Developers",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers"
+          }
+        },
+        {
+          "name": "Get Developer by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/{{developerId}}"
+          }
+        },
+        {
+          "name": "Get Unknown Developer (Expect 404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/99999"
+          }
+        },
+        {
+          "name": "Search Developers by Matching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=Spring%20Boot"
+          }
+        },
+        {
+          "name": "Search Developers by Non-Matching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/developers/search?skill=Rust"
+          }
+        },
+        {
+          "name": "Full Update Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Aarav Mehta\",\n  \"email\": \"aarav.mehta@example.com\",\n  \"phoneNumber\": \"+91-9876543210\",\n  \"bio\": \"Senior Java & Spring Boot backend engineer\",\n  \"city\": \"Pune\",\n  \"yearsOfExperience\": 3.0,\n  \"githubUrl\": \"https://github.com/aaravmehta\",\n  \"linkedInUrl\": \"https://linkedin.com/in/aaravmehta\",\n  \"skills\": [\"Java\", \"Spring Boot\", \"Kafka\"]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/{{developerId}}"
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Mumbai\",\n  \"yearsOfExperience\": 3.5\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/developers/{{developerId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Platform\",\n  \"projectDescription\": \"Developer collaboration and project matching API\",\n  \"githubUrl\": \"https://github.com/aaravmehta/devconnect\",\n  \"ownerId\": {{developerId}},\n  \"techStack\": [\"Java\", \"Spring Boot\", \"PostgreSQL\"],\n  \"members\": [\n    {\n      \"developerId\": {{memberDeveloperId}},\n      \"role\": \"MEMBER\"\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Create Duplicate Project for Same Owner (Expect 409 Conflict)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect Platform\",\n  \"projectDescription\": \"Duplicate title for same owner\",\n  \"ownerId\": {{developerId}}\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Create Project with Unknown Owner (Expect 404 Not Found)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"Ghost Project\",\n  \"projectDescription\": \"Owner does not exist\",\n  \"ownerId\": 99999\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "List All Projects",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects"
+          }
+        },
+        {
+          "name": "Get Project by ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Get Unknown Project (Expect 404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/99999"
+          }
+        },
+        {
+          "name": "Search Projects by Matching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=PostgreSQL"
+          }
+        },
+        {
+          "name": "Search Projects by Non-Matching Skill",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/search?skill=Elixir"
+          }
+        },
+        {
+          "name": "Get Projects by Owner Developer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/developer/{{developerId}}"
+          }
+        },
+        {
+          "name": "Get Projects by Member Developer ID",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/developer/{{memberDeveloperId}}"
+          }
+        },
+        {
+          "name": "Get Projects by Unknown Developer ID (Expect 404 Not Found)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/v1/projects/developer/99999"
+          }
+        },
+        {
+          "name": "Full Update Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectTitle\": \"DevConnect API v2\",\n  \"projectDescription\": \"Updated full description for DevConnect\",\n  \"githubUrl\": \"https://github.com/aaravmehta/devconnect-v2\",\n  \"ownerId\": {{developerId}},\n  \"techStack\": [\"Java\", \"Spring Boot\", \"Docker\"],\n  \"members\": [\n    {\n      \"developerId\": {{memberDeveloperId}},\n      \"role\": \"ADMIN\"\n    }\n  ]\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"projectDescription\": \"Patched project description only\"\n}"
+            },
+            "url": "{{baseUrl}}/api/v1/projects/{{projectId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
